@@ -1,0 +1,776 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexia Digital | Premium Web Development Agency</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-base: #06060a;
+            --bg-surface: rgba(255, 255, 255, 0.03);
+            --bg-surface-hover: rgba(255, 255, 255, 0.06);
+            --border-glow: rgba(255, 255, 255, 0.1);
+            --accent-primary: #8a2be2;
+            --accent-cyan: #00ffff;
+            --text-main: #ffffff;
+            --text-muted: #a0a0b3;
+            --font-stack: 'Plus Jakarta Sans', sans-serif;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background-color: var(--bg-base);
+            color: var(--text-main);
+            font-family: var(--font-stack);
+            overflow-x: hidden;
+            line-height: 1.6;
+            background-image: 
+                radial-gradient(circle at 15% 20%, rgba(138, 43, 226, 0.15) 0%, transparent 40%),
+                radial-gradient(circle at 85% 80%, rgba(0, 255, 255, 0.1) 0%, transparent 40%);
+            background-attachment: fixed;
+        }
+
+        /* --- Navigation --- */
+        header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+            border-bottom: 1px solid var(--border-glow);
+            background: rgba(6, 6, 10, 0.7);
+        }
+
+        .nav-container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: 800;
+            letter-spacing: -0.5px;
+            background: linear-gradient(90deg, #fff, var(--accent-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            align-items: center;
+            gap: 2.5rem;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-muted);
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            transition: color 0.3s ease;
+        }
+
+        .nav-links a:hover {
+            color: var(--text-main);
+        }
+
+        .lang-selector {
+            background: var(--bg-surface);
+            color: var(--text-main);
+            border: 1px solid var(--border-glow);
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+            font-family: var(--font-stack);
+            font-weight: 600;
+            cursor: pointer;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .lang-selector:focus {
+            border-color: var(--accent-cyan);
+        }
+
+        .lang-selector option {
+            background: #10101b;
+            color: #fff;
+        }
+
+        /* --- Hero Section --- */
+        .hero {
+            padding: 12rem 2rem 6rem;
+            max-width: 1200px;
+            margin: 0 auto;
+            text-align: center;
+            position: relative;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(138, 43, 226, 0.1);
+            border: 1px solid rgba(138, 43, 226, 0.3);
+            color: #d896ff;
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 {
+            font-size: clamp(3rem, 6vw, 5.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            letter-spacing: -2px;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero h1 span {
+            background: linear-gradient(135deg, var(--accent-cyan), var(--accent-primary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .hero p {
+            font-size: clamp(1.1rem, 2vw, 1.35rem);
+            color: var(--text-muted);
+            max-width: 750px;
+            margin: 0 auto 2.5rem;
+        }
+
+        .cta-btn {
+            display: inline-block;
+            background: linear-gradient(135deg, var(--accent-primary), #591bc0);
+            color: #fff;
+            padding: 1rem 2.5rem;
+            border-radius: 12px;
+            font-weight: 700;
+            font-size: 1rem;
+            text-decoration: none;
+            box-shadow: 0 10px 30px rgba(138, 43, 226, 0.4);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .cta-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(138, 43, 226, 0.6);
+        }
+
+        /* --- Trust / Services Section --- */
+        .trust-section {
+            max-width: 1400px;
+            margin: 4rem auto 8rem;
+            padding: 0 2rem;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            letter-spacing: -1px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+        }
+
+        .card {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-glow);
+            padding: 2.5rem;
+            border-radius: 16px;
+            transition: transform 0.3s ease, background 0.3s ease, border-color 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            background: var(--bg-surface-hover);
+            border-color: rgba(0, 255, 255, 0.3);
+        }
+
+        .card-icon {
+            font-size: 2rem;
+            margin-bottom: 1.5rem;
+            display: inline-block;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 12px;
+        }
+
+        .card h3 {
+            font-size: 1.4rem;
+            margin-bottom: 1rem;
+            font-weight: 700;
+        }
+
+        .card p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* --- Portfolio Section --- */
+        .portfolio-section {
+            max-width: 1400px;
+            margin: 0 auto 8rem;
+            padding: 0 2rem;
+        }
+
+        .portfolio-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+            gap: 3rem;
+        }
+
+        .portfolio-item {
+            background: var(--bg-surface);
+            border: 1px solid var(--border-glow);
+            border-radius: 20px;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+
+        .portfolio-item:hover {
+            transform: translateY(-8px);
+            border-color: rgba(138, 43, 226, 0.5);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.5);
+        }
+
+        .portfolio-img-wrapper {
+            width: 100%;
+            height: 280px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .portfolio-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .portfolio-item:hover .portfolio-img {
+            transform: scale(1.08);
+        }
+
+        .portfolio-content {
+            padding: 2rem;
+        }
+
+        .portfolio-content h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .portfolio-content p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+        }
+
+        /* --- Contact Section --- */
+        .contact-section {
+            max-width: 1000px;
+            margin: 0 auto 8rem;
+            padding: 0 2rem;
+        }
+
+        .contact-box {
+            background: linear-gradient(180deg, rgba(255,255,255,0.03), rgba(255,255,255,0.01));
+            border: 1px solid var(--border-glow);
+            border-radius: 24px;
+            padding: 4rem;
+            position: relative;
+            box-shadow: 0 20px 50px rgba(0,0,0,0.3);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+            align-items: center;
+        }
+
+        .contact-info h2 {
+            font-size: 2.2rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+        }
+
+        .contact-info p {
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+        }
+
+        .phone-action {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            background: rgba(0, 255, 255, 0.05);
+            border-left: 4px solid var(--accent-cyan);
+            padding: 1.5rem;
+            border-radius: 0 12px 12px 0;
+        }
+
+        .phone-label {
+            font-size: 0.85rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--text-muted);
+            font-weight: 700;
+        }
+
+        .phone-number {
+            font-size: 1.5rem;
+            font-weight: 800;
+            color: var(--text-main);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+
+        .phone-number:hover {
+            color: var(--accent-cyan);
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .input-group {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+        }
+
+        .input-group label {
+            font-size: 0.9rem;
+            font-weight: 600;
+            color: var(--text-muted);
+        }
+
+        .contact-form input, 
+        .contact-form textarea {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px solid var(--border-glow);
+            padding: 1rem;
+            border-radius: 10px;
+            color: var(--text-main);
+            font-family: var(--font-stack);
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        .contact-form input:focus, 
+        .contact-form textarea:focus {
+            border-color: var(--accent-primary);
+        }
+
+        .contact-form textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-btn {
+            background: #fff;
+            color: #000;
+            padding: 1rem;
+            border: none;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 1rem;
+            cursor: pointer;
+            transition: background 0.3s, transform 0.3s;
+        }
+
+        .submit-btn:hover {
+            background: var(--accent-cyan);
+            transform: translateY(-2px);
+        }
+
+        /* --- Footer --- */
+        footer {
+            border-top: 1px solid var(--border-glow);
+            padding: 3rem 2rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.9rem;
+        }
+
+        /* --- Responsive Design --- */
+        @media (max-width: 960px) {
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+            .contact-box {
+                padding: 2.5rem;
+            }
+            .portfolio-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            .hero {
+                padding: 8rem 1.5rem 4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="nav-container">
+            <a href="#" class="logo">NEXIA</a>
+            <ul class="nav-links">
+                <li><a href="#about" data-i18n="nav_about">About Us</a></li>
+                <li><a href="#portfolio" data-i18n="nav_portfolio">Portfolio</a></li>
+                <li><a href="#contact" data-i18n="nav_contact">Contact</a></li>
+            </ul>
+            <select class="lang-selector" id="langSwitcher" onchange="switchLanguage(this.value)">
+                <option value="en">English</option>
+                <option value="bg">Български</option>
+                <option value="fr">Français</option>
+                <option value="es">Español</option>
+                <option value="it">Italiano</option>
+                <option value="ro">Română</option>
+                <option value="pt">Português</option>
+                <option value="de">Deutsch</option>
+                <option value="ru">Русский</option>
+            </select>
+        </div>
+    </header>
+
+    <section class="hero">
+        <span class="badge" data-i18n="hero_badge">Premium Web Agency</span>
+        <h1 data-i18n="hero_title">Crafting Digital <span>Excellence</span></h1>
+        <p data-i18n="hero_subtitle">We build high-performance, visually stunning websites that elevate your brand and drive verifiable market results.</p>
+        <a href="#contact" class="cta-btn" data-i18n="hero_cta">Start Your Project</a>
+    </section>
+
+    <section class="trust-section" id="about">
+        <div class="section-header">
+            <h2 data-i18n="trust_title">Why Partner With Nexia</h2>
+        </div>
+        <div class="grid-3">
+            <div class="card">
+                <span class="card-icon">✨</span>
+                <h3 data-i18n="trust_1_title">Next-Gen Design</h3>
+                <p data-i18n="trust_1_desc">Award-winning aesthetics combined with deep user experience research to captivate and convert your audience instantly.</p>
+            </div>
+            <div class="card">
+                <span class="card-icon">⚡</span>
+                <h3 data-i18n="trust_2_title">Blazing Fast</h3>
+                <p data-i18n="trust_2_desc">Highly optimized code for maximum performance, seamless animations, and perfect scores across all search engines.</p>
+            </div>
+            <div class="card">
+                <span class="card-icon">🌐</span>
+                <h3 data-i18n="trust_3_title">Global Scale</h3>
+                <p data-i18n="trust_3_desc">Secure, highly scalable, and multilingual website architectures built ready to conquer international markets.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="portfolio-section" id="portfolio">
+        <div class="section-header">
+            <h2 data-i18n="portfolio_title">Selected Works</h2>
+            <p style="color: var(--text-muted); margin-top: 0.5rem;" data-i18n="portfolio_desc">Explore our latest interactive platforms, e-commerce suites, and brand experiences.</p>
+        </div>
+        <div class="portfolio-grid">
+            <div class="portfolio-item">
+                <div class="portfolio-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1441986300917-64674bd600d8?auto=format&fit=crop&w=800&q=80" alt="E-commerce project" class="portfolio-img">
+                </div>
+                <div class="portfolio-content">
+                    <h3 data-i18n="p1_title">Aura Luxury E-Commerce</h3>
+                    <p data-i18n="p1_desc">A high-conversion, visually rich shopping platform built for a premium worldwide fashion powerhouse.</p>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <div class="portfolio-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?auto=format&fit=crop&w=800&q=80" alt="SaaS Analytics interface" class="portfolio-img">
+                </div>
+                <div class="portfolio-content">
+                    <h3 data-i18n="p2_title">SaaSify Core Dashboard</h3>
+                    <p data-i18n="p2_desc">Clean, highly intuitive data analytics interface engineered to handle millions of data points smoothly.</p>
+                </div>
+            </div>
+            <div class="portfolio-item">
+                <div class="portfolio-img-wrapper">
+                    <img src="https://images.unsplash.com/photo-1600585154340-be6161a56a0c?auto=format&fit=crop&w=800&q=80" alt="Creative portfolio design" class="portfolio-img">
+                </div>
+                <div class="portfolio-content">
+                    <h3 data-i18n="p3_title">Nova Studio Platform</h3>
+                    <p data-i18n="p3_desc">Immersive promotional experience with interactive web-animations tailored for an architectural agency.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="contact-section" id="contact">
+        <div class="contact-box">
+            <div class="contact-grid">
+                <div class="contact-info">
+                    <h2 data-i18n="contact_title">Let's Build Something Amazing</h2>
+                    <p data-i18n="contact_desc">Have a visionary project in mind? Drop us a message or call our development hub directly.</p>
+                    <div class="phone-action">
+                        <span class="phone-label" data-i18n="phone_text">Direct Connection:</span>
+                        <a href="tel:+359899898625" class="phone-number">+359 899 898 625</a>
+                    </div>
+                </div>
+                
+                <form action="https://formsubmit.co/aleksiew0832@gmail.com" method="POST" class="contact-form">
+                    <input type="hidden" name="_subject" value="New Inquiry from Nexia Digital Website!">
+                    <input type="hidden" name="_captcha" value="true">
+
+                    <div class="input-group">
+                        <label for="name" data-i18n="label_name">Your Name</label>
+                        <input type="text" id="name" name="name" required placeholder="John Doe">
+                    </div>
+                    <div class="input-group">
+                        <label for="email" data-i18n="label_email">Your Email</label>
+                        <input type="email" id="email" name="email" required placeholder="john@company.com">
+                    </div>
+                    <div class="input-group">
+                        <label for="message" data-i18n="label_msg">Your Message</label>
+                        <textarea id="message" name="message" required placeholder="Tell us about your objectives..."></textarea>
+                    </div>
+                    <button type="submit" class="submit-btn" data-i18n="btn_submit">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p data-i18n="footer_text">&copy; 2026 Nexia Digital Agency. Premium Quality Web Engineering.</p>
+    </footer>
+
+    <script>
+        const translations = {
+            en: {
+                nav_about: "About Us", nav_portfolio: "Portfolio", nav_contact: "Contact",
+                hero_badge: "Premium Web Agency",
+                hero_title: "Crafting Digital Excellence",
+                hero_subtitle: "We build high-performance, visually stunning websites that elevate your brand and drive verifiable market results.",
+                hero_cta: "Start Your Project",
+                trust_title: "Why Partner With Nexia",
+                trust_1_title: "Next-Gen Design", trust_1_desc: "Award-winning aesthetics combined with deep user experience research to captivate and convert your audience instantly.",
+                trust_2_title: "Blazing Fast", trust_2_desc: "Highly optimized code for maximum performance, seamless animations, and perfect scores across all search engines.",
+                trust_3_title: "Global Scale", trust_3_desc: "Secure, highly scalable, and multilingual website architectures built ready to conquer international markets.",
+                portfolio_title: "Selected Works", portfolio_desc: "Explore our latest interactive platforms, e-commerce suites, and brand experiences.",
+                p1_title: "Aura Luxury E-Commerce", p1_desc: "A high-conversion, visually rich shopping platform built for a premium worldwide fashion powerhouse.",
+                p2_title: "SaaSify Core Dashboard", p2_desc: "Clean, highly intuitive data analytics interface engineered to handle millions of data points smoothly.",
+                p3_title: "Nova Studio Platform", p3_desc: "Immersive promotional experience with interactive web-animations tailored for an architectural agency.",
+                contact_title: "Let's Build Something Amazing", contact_desc: "Have a visionary project in mind? Drop us a message or call our development hub directly.",
+                label_name: "Your Name", label_email: "Your Email", label_msg: "Your Message", btn_submit: "Send Message",
+                phone_text: "Direct Connection:", footer_text: "© 2026 Nexia Digital Agency. Premium Quality Web Engineering."
+            },
+            bg: {
+                nav_about: "За нас", nav_portfolio: "Портфолио", nav_contact: "Контакти",
+                hero_badge: "Премиум Уеб Агенция",
+                hero_title: "Създаваме Дигитално Съвършенство",
+                hero_subtitle: "Изграждаме високопроизводителни, визуално зашеметяващи уебсайтове, които издигат вашия бранд и носят резултати.",
+                hero_cta: "Започнете Проект",
+                trust_title: "Защо да изберете Nexia",
+                trust_1_title: "Дизайн от ново поколение", trust_1_desc: "Удостоена с награди естетика, съчетана с дълбоко проучване на потребителското изживяване.",
+                trust_2_title: "Светкавична скорост", trust_2_desc: "Оптимизиран код за максимална производителност, плавни анимации и перфектно SEO.",
+                trust_3_title: "Глобален мащаб", trust_3_desc: "Сигурни и мащабируеми многоезични уеб архитектури, готови да завладеят международните пазари.",
+                portfolio_title: "Избрани Проекти", portfolio_desc: "Разгледайте нашите най-нови интерактивни платформи, онлайн магазини и бранд изживявания.",
+                p1_title: "Aura – Луксозна електронна търговия", p1_desc: "Платформа за пазаруване с висока конверсия за премиум световен моден бранд.",
+                p2_title: "SaaSify – Табло за управление", p2_desc: "Интуитивен интерфейс за анализи, проектиран да обработва милиони данни безпроблемно.",
+                p3_title: "Nova – Креативна Платформа", p3_desc: "Потапящо промоционално изживяване с интерактивни анимации за архитектурна агенция.",
+                contact_title: "Нека създадем нещо невероятно", contact_desc: "Имате проект предвид? Изпратете ни съобщение или се обадете директно.",
+                label_name: "Вашето име", label_email: "Ваш имейл", label_msg: "Вашето съобщение", btn_submit: "Изпрати Съобщение",
+                phone_text: "Директна връзка:", footer_text: "© 2026 Nexia Digital Agency. Всички права запазени."
+            },
+            fr: {
+                nav_about: "À propos", nav_portfolio: "Portfolio", nav_contact: "Contact",
+                hero_badge: "Agence Web Premium",
+                hero_title: "Créateurs d'Excellence Digitale",
+                hero_subtitle: "Nous concevons des sites web ultra-performants et visuellement époustouflants pour propulser votre marque.",
+                hero_cta: "Démarrer un Projet",
+                trust_title: "Pourquoi Choisir Nexia",
+                trust_1_title: "Design Avant-Gardiste", trust_1_desc: "Une esthétique primée associée à une recherche approfondie sur l'expérience utilisateur.",
+                trust_2_title: "Vitesse Fulgurante", trust_2_desc: "Code hautement optimisé pour des performances maximales et un excellent référencement SEO.",
+                trust_3_title: "Échelle Mondiale", trust_3_desc: "Des architectures sécurisées et multilingues prêtes à conquérir les marchés internationaux.",
+                portfolio_title: "Sélection de Projets", portfolio_desc: "Découvrez nos dernières plateformes interactives et boutiques en ligne.",
+                p1_title: "Aura E-commerce de Luxe", p1_desc: "Une plateforme d'achat à fort taux de conversion pour une marque de mode haut de gamme.",
+                p2_title: "SaaSify Tableau de Bord", p2_desc: "Interface d'analyse épurée et intuitive traitant des millions de données en toute fluidité.",
+                p3_title: "Plateforme Nova Studio", p3_desc: "Site promotionnel immersif avec des animations web pour une agence d'architecture.",
+                contact_title: "Créons Quelque Chose d'Incroyable", contact_desc: "Vous avez un projet en tête ? Envoyez-nous un message ou appelez-nous directement.",
+                label_name: "Votre Nom", label_email: "Votre Email", label_msg: "Votre Message", btn_submit: "Envoyer le Message",
+                phone_text: "Connexion Directe :", footer_text: "© 2026 Nexia Digital Agency. Tous droits réservés."
+            },
+            es: {
+                nav_about: "Nosotros", nav_portfolio: "Portafolio", nav_contact: "Contacto",
+                hero_badge: "Agencia Web Premium",
+                hero_title: "Creando Excelencia Digital",
+                hero_subtitle: "Desarrollamos sitios web de alto rendimiento y visualmente impactantes que impulsan tu marca.",
+                hero_cta: "Iniciar Proyecto",
+                trust_title: "Por Qué Elegir Nexia",
+                trust_1_title: "Diseño de Próxima Generación", trust_1_desc: "Estética galardonada combinada con una profunda investigación de la experiencia de usuario.",
+                trust_2_title: "Velocidad Ultrarrápida", trust_2_desc: "Código altamente optimizado para un rendimiento máximo y un posicionamiento SEO perfecto.",
+                trust_3_title: "Escala Global", trust_3_desc: "Arquitecturas seguras, escalables y multilingües listas para conquistar mercados internacionales.",
+                portfolio_title: "Trabajos Destacados", portfolio_desc: "Explora nuestras plataformas interactivas y tiendas de comercio electrónico.",
+                p1_title: "Aura E-commerce de Lujo", p1_desc: "Plataforma de compras de alta conversión para una marca de moda premium.",
+                p2_title: "SaaSify Panel de Control", p2_desc: "Interfaz de análisis limpia e intuitiva que maneja millones de datos sin problemas.",
+                p3_title: "Plataforma Nova Studio", p3_desc: "Experiencia promocional inmersiva con animaciones web para un estudio de arquitectura.",
+                contact_title: "Construyamos Algo Increíble", contact_desc: "¿Tienes un proyecto en mente? Déjanos un mensaje o llámanos directamente.",
+                label_name: "Tu Nombre", label_email: "Tu Correo Electrónico", label_msg: "Tu Mensaje", btn_submit: "Enviar Mensaje",
+                phone_text: "Conexión Directa:", footer_text: "© 2026 Nexia Digital Agency. Todos los derechos reservados."
+            },
+            it: {
+                nav_about: "Chi Siamo", nav_portfolio: "Portfolio", nav_contact: "Contatti",
+                hero_badge: "Agenzia Web Premium",
+                hero_title: "Creiamo Eccellenza Digitale",
+                hero_subtitle: "Sviluppiamo siti web ad alte prestazioni e visivamente sbalorditivi che fanno crescere il tuo brand.",
+                hero_cta: "Inizia un Progetto",
+                trust_title: "Perché Scegliere Nexia",
+                trust_1_title: "Design di Nuova Generazione", trust_1_desc: "Estetica pluripremiata combinata con una profonda ricerca sull'esperienza utente.",
+                trust_2_title: "Velocità Incredibile", trust_2_desc: "Codice altamente ottimizzato per prestazioni massime e un punteggio SEO perfetto.",
+                trust_3_title: "Scala Globale", trust_3_desc: "Architetture sicure e multilingue pronte a conquistare i mercati internazionali.",
+                portfolio_title: "Lavori Selezionati", portfolio_desc: "Esplora le nostre ultime piattaforme interattive ed e-commerce.",
+                p1_title: "Aura E-commerce di Lusso", p1_desc: "Piattaforma di shopping ad alta conversione per un brand di moda premium.",
+                p2_title: "SaaSify Dashboard", p2_desc: "Interfaccia di analisi pulita e intuitiva che gestisce milioni di dati in modo fluido.",
+                p3_title: "Piattaforma Nova Studio", p3_desc: "Sito promozionale immersivo con animazioni per uno studio di architettura.",
+                contact_title: "Realizziamo Qualcosa di Straordinario", contact_desc: "Hai un progetto in mente? Inviaci un messaggio o chiamaci direttamente.",
+                label_name: "Il tuo Nome", label_email: "Il tuo Email", label_msg: "Il tuo Messaggio", btn_submit: "Invia Messaggio",
+                phone_text: "Connessione Diretta:", footer_text: "© 2026 Nexia Digital Agency. Tutti i diritti riservati."
+            },
+            ro: {
+                nav_about: "Despre Noi", nav_portfolio: "Portofoliu", nav_contact: "Contact",
+                hero_badge: "Agenție Web Premium",
+                hero_title: "Creăm Excelență Digitală",
+                hero_subtitle: "Construim site-uri web ultra-performante și uimitoare vizual care îți propulsează brandul.",
+                hero_cta: "Începe un Proiect",
+                trust_title: "De Ce Să Alegi Nexia",
+                trust_1_title: "Design de Ultimă Generație", trust_1_desc: "Estetică premiată, combinată cu o cercetare profundă a experienței utilizatorului.",
+                trust_2_title: "Viteză Uimitoare", trust_2_desc: "Cod extrem de optimizat pentru performanță maximă și scoruri SEO perfecte.",
+                trust_3_title: "Scalare Globală", trust_3_desc: "Arhitecturi sigure, scalabile și multilingve, gata să cucerească piețele internaționale.",
+                portfolio_title: "Lucrări Selectate", portfolio_desc: "Explorează cele mai noi platforme interactive și magazine online.",
+                p1_title: "Aura E-commerce de Lux", p1_desc: "O platformă de cumpărături cu conversie ridicată pentru un brand de modă premium.",
+                p2_title: "SaaSify Panou de Control", p2_desc: "Interfață de analiză curată și intuitivă care gestionează milioane de date fără probleme.",
+                p3_title: "Platforma Nova Studio", p3_desc: "Site de prezentare captivant cu animații pentru un studio de arhitectură.",
+                contact_title: "Hai Să Construim Ceva Incredibil", contact_desc: "Ai un proiect în minte? Lasă-ne un mesaj sau sună-ne direct.",
+                label_name: "Numele Tău", label_email: "Email-ul Tău", label_msg: "Mesajul Tău", btn_submit: "Trimite Mesaj",
+                phone_text: "Conexiune Directă:", footer_text: "© 2026 Nexia Digital Agency. Toate drepturile rezervate."
+            },
+            pt: {
+                nav_about: "Sobre Nós", nav_portfolio: "Portfólio", nav_contact: "Contato",
+                hero_badge: "Agência Web Premium",
+                hero_title: "Criando Excelência Digital",
+                hero_subtitle: "Desenvolvemos sites de alto desempenho e visualmente deslumbrantes que impulsionam sua marca.",
+                hero_cta: "Iniciar Projeto",
+                trust_title: "Por Que Escolher a Nexia",
+                trust_1_title: "Design de Nova Geração", trust_1_desc: "Estética premiada combinada com profunda pesquisa de experiência do usuário.",
+                trust_2_title: "Velocidade Incrível", trust_2_desc: "Código altamente otimizado para desempenho máximo e pontuações de SEO perfeitas.",
+                trust_3_title: "Escala Global", trust_3_desc: "Arquiteturas seguras e multilíngues prontas para conquistar mercados internacionais.",
+                portfolio_title: "Trabalhos Selecionados", portfolio_desc: "Explore nossas plataformas interativas e lojas virtuais.",
+                p1_title: "Aura E-commerce de Luxo", p1_desc: "Plataforma de compras de alta conversão para uma marca de moda premium.",
+                p2_title: "SaaSify Core Dashboard", p2_desc: "Interface de análise limpa e intuitiva lidando com milhões de pontos de dados.",
+                p3_title: "Plataforma Nova Studio", p3_desc: "Site promocional imersivo com animações web para um estúdio de arquitetura.",
+                contact_title: "Vamos Construir Algo Incrível", contact_desc: "Tem um projeto em mente? Envie uma mensagem ou ligue diretamente para nós.",
+                label_name: "Seu Nome", label_email: "Seu E-mail", label_msg: "Sua Mensagem", btn_submit: "Enviar Mensagem",
+                phone_text: "Conexão Direta:", footer_text: "© 2026 Nexia Digital Agency. Todos os direitos reservados."
+            },
+            de: {
+                nav_about: "Über uns", nav_portfolio: "Portfolio", nav_contact: "Kontakt",
+                hero_badge: "Premium Webagentur",
+                hero_title: "Wir schaffen digitale Exzellenz",
+                hero_subtitle: "Wir entwickeln hochleistungsfähige, visuell atemberaubende Websites, die Ihre Marke stärken.",
+                hero_cta: "Projekt starten",
+                trust_title: "Warum Nexia wählen",
+                trust_1_title: "Next-Gen Design", trust_1_desc: "Preisgekrönte Ästhetik kombiniert mit tiefgehender User-Experience-Forschung.",
+                trust_2_title: "Blitzschnell", trust_2_desc: "Hochgradig optimierter Code für maximale Leistung und perfekte SEO-Werte.",
+                trust_3_title: "Globale Skalierung", trust_3_desc: "Sichere, skalierbare und mehrsprachige Architekturen für internationale Märkte.",
+                portfolio_title: "Ausgewählte Arbeiten", portfolio_desc: "Entdecken Sie unsere neuesten interaktiven Plattformen und E-Commerce-Shops.",
+                p1_title: "Aura Luxus E-Commerce", p1_desc: "Eine konversionsstarke, visuell ansprechende Einkaufsplattform für eine Premium-Modemarke.",
+                p2_title: "SaaSify Core Dashboard", p2_desc: "Saubere, intuitive Analyse-Oberfläche, die Millionen von Datenpunkten reibungslos verarbeitet.",
+                p3_title: "Nova Studio Plattform", p3_desc: "Immersive Website mit interaktiven Animationen für ein Architekturstudio.",
+                contact_title: "Lassen Sie uns etwas Großartiges bauen", contact_desc: "Haben Sie ein Projekt im Sinn? Schreiben Sie uns eine Nachricht oder rufen Sie uns direkt an.",
+                label_name: "Ihr Name", label_email: "Ihre E-Mail", label_msg: "Ihre Nachricht", btn_submit: "Nachricht senden",
+                phone_text: "Direktverbindung:", footer_text: "© 2026 Nexia Digital Agency. Alle Rechte vorbehalten."
+            },
+            ru: {
+                nav_about: "О нас", nav_portfolio: "Портфолио", nav_contact: "Контакты",
+                hero_badge: "Премиум Веб-Агентство",
+                hero_title: "Создаем цифровое совершенство",
+                hero_subtitle: "Мы разрабатываем высокопроизводительные, визуально ошеломляющие сайты, которые выводят ваш бренд на новый уровень.",
+                hero_cta: "Начать проект",
+                trust_title: "Почему выбирают Nexia",
+                trust_1_title: "Дизайн нового поколения", trust_1_desc: "Отмеченная наградами эстетика в сочетании с глубоким исследованием пользовательского опыта.",
+                trust_2_title: "Молниеносная скорость", trust_2_desc: "Оптимизированный код для максимальной производительности и идеального SEO.",
+                trust_3_title: "Глобальный масштаб", trust_3_desc: "Безопасные, масштабируемые и многоязычные архитектуры, готовые к выходу на международные рынки.",
+                portfolio_title: "Избранные работы", portfolio_desc: "Ознакомьтесь с нашими новейшими интерактивными платформами и интернет-магазинами.",
+                p1_title: "Aura Люксовый E-Commerce", p1_desc: "Платформа с высокой конверсией для премиального мирового модного бренда.",
+                p2_title: "SaaSify Дашборд", p2_desc: "Интуитивный интерфейс аналитики, плавно обрабатывающий миллионы строк данных.",
+                p3_title: "Платформа Nova Studio", p3_desc: "Захватывающий промо-сайт с интерактивными анимациями для архитектурной студии.",
+                contact_title: "Давайте создадим что-то невероятное", contact_desc: "Есть идея для проекта? Напишите нам или позвоните напрямую.",
+                label_name: "Ваше имя", label_email: "Ваш Email", label_msg: "Ваше сообщение", btn_submit: "Отправить сообщение",
+                phone_text: "Прямая связь:", footer_text: "© 2026 Nexia Digital Agency. Все права защищены."
+            }
+        };
+
+        function switchLanguage(lang) {
+            const currentTranslations = translations[lang];
+            if (!currentTranslations) return;
+
+            // Update all standard text tags
+            document.querySelectorAll("[data-i18n]").forEach(element => {
+                const key = element.getAttribute("data-i18n");
+                if (currentTranslations[key]) {
+                    // Check if it's the title with a targeted inner span
+                    if (key === "hero_title") {
+                        if (lang === "en") element.innerHTML = "Crafting Digital <span>Excellence</span>";
+                        else if (lang === "bg") element.innerHTML = "Създаваме Дигитално <span>Съвършенство</span>";
+                        else if (lang === "fr") element.innerHTML = "Créateurs d'<span>Excellence</span> Digitale";
+                        else if (lang === "es") element.innerHTML = "Creando <span>Excelencia</span> Digital";
+                        else if (lang === "it") element.innerHTML = "Creiamo <span>Eccellenza</span> Digitale";
+                        else if (lang === "ro") element.innerHTML = "Creăm <span>Excelență</span> Digitală";
+                        else if (lang === "pt") element.innerHTML = "Criando <span>Excelência</span> Digital";
+                        else if (lang === "de") element.innerHTML = "Wir schaffen digitale <span>Exzellenz</span>";
+                        else if (lang === "ru") element.innerHTML = "Создаем цифровое <span>совершенство</span>";
+                    } else {
+                        element.textContent = currentTranslations[key]; 
+                    }
+                }
+            });
+
+            // Dynamically update form labels and placeholders mapped clearly
+            document.querySelector("label[for='name']").textContent = currentTranslations["label_name"];
+            document.querySelector("label[for='email']").textContent = currentTranslations["label_email"];
+            document.querySelector("label[for='message']").textContent = currentTranslations["label_msg"];
+            document.querySelector(".submit-btn").textContent = currentTranslations["btn_submit"];
+        }
+    </script>
+</body>
+</html>
